@@ -24,6 +24,10 @@ const rows = (data) => {
 }
 
 export default ({ data: bills, loading, error }) => {
+  // Tri décroissant par date (du plus récent au plus ancien)
+  const sortedBills = bills && bills.length
+    ? [...bills].sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : 0))
+    : bills;
   
   const modal = () => (`
     <div class="modal fade" id="modaleFile" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
@@ -69,7 +73,7 @@ export default ({ data: bills, loading, error }) => {
               </tr>
           </thead>
           <tbody data-testid="tbody">
-            ${rows(bills)}
+            ${rows(sortedBills)}
           </tbody>
           </table>
         </div>
